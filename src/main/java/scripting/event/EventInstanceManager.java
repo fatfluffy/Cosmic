@@ -676,12 +676,26 @@ public class EventInstanceManager {
     }
 
     public void schedule(final String methodName, long delay) {
+        Object[] empty = {};
+        schedule(methodName, delay, empty);
+    }
+
+    public void schedule(final String methodName, long delay, Object... args) {
         readLock.lock();
         try {
             if (ess != null) {
                 Runnable r = () -> {
                     try {
-                        invokeScriptFunction(methodName, EventInstanceManager.this);
+                        // allows you to pass args into like - eim.schedule("alertPlayer", 2000, player)
+                        if (args.length >= 1) {
+                            Object[] fullArgs = new Object[args.length + 1];
+                            fullArgs[0] = EventInstanceManager.this;
+                            System.arraycopy(args, 0, fullArgs, 1, args.length);
+
+                            invokeScriptFunction(methodName, fullArgs);
+                        } else {
+                            invokeScriptFunction(methodName, EventInstanceManager.this);
+                        }
                     } catch (ScriptException | NoSuchMethodException ex) {
                         ex.printStackTrace();
                     }

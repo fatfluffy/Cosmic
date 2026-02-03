@@ -166,6 +166,9 @@ public class MapleMap {
     private Character mapOwner = null;
     private long mapOwnerLastActivityTime = Long.MAX_VALUE;
 
+    // Dream
+    private boolean isChairEnabled = true;
+
     // events
     private boolean eventstarted = false, isMuted = false;
     private Snowball snowball0 = null;
@@ -3909,6 +3912,10 @@ public class MapleMap {
 
     public void setTimeMob(int id, String msg) {
         timeMob = new Pair<>(id, msg);
+    }
+
+    public boolean setChairEnabled(boolean enabled) {
+        return this.isChairEnabled = enabled;
     }
 
     public Pair<Integer, String> getTimeMob() {

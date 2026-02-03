@@ -29,6 +29,7 @@ import net.AbstractPacketHandler;
 import net.packet.InPacket;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import scripting.command.CommandScriptManager;
 import server.ChatLogger;
 import tools.PacketCreator;
 
@@ -50,7 +51,9 @@ public final class GeneralChatHandler extends AbstractPacketHandler {
             return;
         }
         char heading = s.charAt(0);
-        if (CommandsExecutor.isCommand(c, s)) {
+        if (CommandScriptManager.getInstance().isCommandScript(s)) {
+            CommandScriptManager.getInstance().handle(c, s);
+        } else if (CommandsExecutor.isCommand(c, s)) {
             CommandsExecutor.getInstance().handle(c, s);
         } else if (heading != '/') {
             int show = p.readByte();

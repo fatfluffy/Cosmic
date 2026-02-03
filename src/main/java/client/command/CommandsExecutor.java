@@ -135,6 +135,7 @@ import client.command.commands.gm3.PosCommand;
 import client.command.commands.gm3.QuestCompleteCommand;
 import client.command.commands.gm3.QuestResetCommand;
 import client.command.commands.gm3.QuestStartCommand;
+import client.command.commands.gm3.ReloadCommandsCommand;
 import client.command.commands.gm3.ReloadDropsCommand;
 import client.command.commands.gm3.ReloadEventsCommand;
 import client.command.commands.gm3.ReloadMapCommand;
@@ -238,6 +239,10 @@ public class CommandsExecutor {
         registerLv4Commands();
         registerLv5Commands();
         registerLv6Commands();
+    }
+
+    public HashMap<String, Command> getRegisteredCommands() {
+        return registeredCommands;
     }
 
     public List<Pair<List<String>, List<String>>> getGmCommands() {
@@ -438,6 +443,7 @@ public class CommandsExecutor {
         addCommand("checkdmg", 3, CheckDmgCommand.class);
         addCommand("inmap", 3, InMapCommand.class);
         addCommand("reloadevents", 3, ReloadEventsCommand.class);
+        addCommand("reloadcommands", 3, ReloadCommandsCommand.class);
         addCommand("reloaddrops", 3, ReloadDropsCommand.class);
         addCommand("reloadportals", 3, ReloadPortalsCommand.class);
         addCommand("reloadmap", 3, ReloadMapCommand.class);

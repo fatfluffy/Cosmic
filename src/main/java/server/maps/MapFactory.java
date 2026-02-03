@@ -383,6 +383,8 @@ public class MapFactory {
             builder.append("ossyria");
         } else if (mapid >= MapId.ELLIN_FOREST && mapid < 400000000) {
             builder.append("elin");
+        } else if (mapid >= 400000000 && mapid < 500000000) {
+            builder.append("grandis");
         } else if (mapid >= MapId.SINGAPORE && mapid < 560000000) {
             builder.append("singapore");
         } else if (mapid >= MapId.NEW_LEAF_CITY && mapid < 620000000) {
